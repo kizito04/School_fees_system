@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Fees Record System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Using Boxicons for beautiful lightweight icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo-details">
+            <i class='bx bx-book-reader icon'></i>
+            <div class="logo_name">EduFees</div>
+            <i class='bx bx-menu' id="btn"></i>
+        </div>
+        <ul class="nav-list">
+            <li>
+                <a href="#" class="nav-link active" data-target="dashboard-section">
+                    <i class='bx bx-grid-alt'></i>
+                    <span class="links_name">Dashboard</span>
+                </a>
+                <span class="tooltip">Dashboard</span>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-target="add-student-section">
+                    <i class='bx bx-user-plus'></i>
+                    <span class="links_name">Manage Student</span>
+                </a>
+                <span class="tooltip">Manage Student</span>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-target="all-students-section">
+                    <i class='bx bx-list-ul'></i>
+                    <span class="links_name">All Students</span>
+                </a>
+                <span class="tooltip">All Students</span>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-target="unpaid-students-section">
+                    <i class='bx bx-error-circle'></i>
+                    <span class="links_name">Unpaid Students</span>
+                </a>
+                <span class="tooltip">Unpaid Students</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="home-section">
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="search-box">
+                <i class='bx bx-search'></i>
+                <input type="text" id="searchInput" placeholder="Search by student name...">
+            </div>
+            <div class="profile-details">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="profileImg">
+                <span class="admin_name">Admin</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section active">
+                <h1 class="page-title">Dashboard Overview</h1>
+                <div class="overview-boxes">
+                    <div class="box">
+                        <div class="right-side">
+                            <div class="box-topic">Total Students</div>
+                            <div class="number" id="totalStudents">0</div>
+                            <div class="indicator">
+                                <i class='bx bx-up-arrow-alt'></i>
+                                <span class="text">Enrolled</span>
+                            </div>
+                        </div>
+                        <i class='bx bx-user box-icon'></i>
+                    </div>
+                    <div class="box">
+                        <div class="right-side">
+                            <div class="box-topic">Total Expected Fees</div>
+                            <div class="number" id="totalExpectedFees">UGX 0</div>
+                            <div class="indicator">
+                                <i class='bx bx-wallet'></i>
+                                <span class="text">Overall Target</span>
+                            </div>
+                        </div>
+                        <i class='bx bx-dollar-circle box-icon'></i>
+                    </div>
+                    <div class="box">
+                        <div class="right-side">
+                            <div class="box-topic">Total Collected</div>
+                            <div class="number" id="totalCollected">UGX 0</div>
+                            <div class="indicator">
+                                <i class='bx bx-check-circle'></i>
+                                <span class="text">Payments Received</span>
+                            </div>
+                        </div>
+                        <i class='bx bxs-bank box-icon success'></i>
+                    </div>
+                    <div class="box">
+                        <div class="right-side">
+                            <div class="box-topic">Total Outstanding</div>
+                            <div class="number" id="totalOutstanding">UGX 0</div>
+                            <div class="indicator">
+                                <i class='bx bx-down-arrow-alt down'></i>
+                                <span class="text down">Pending Collection</span>
+                            </div>
+                        </div>
+                        <i class='bx bx-trending-down box-icon danger'></i>
+                    </div>
+                </div>
+
+                <div class="recent-records">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Recent Activity</h2>
+                            <button class="btn btn-primary" onclick="switchTab('all-students-section')">View
+                                All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="styled-table" id="dashboardTable">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Total Fee</th>
+                                        <th>Paid</th>
+                                        <th>Balance</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Student Section -->
+            <div id="add-student-section" class="content-section">
+                <h1 class="page-title">Manage Student Record</h1>
+                <div class="card form-card">
+                    <h2 id="formTitle">Add New Student</h2>
+                    <p class="subtitle">Enter the student's fee details below. To update, search and select edit from
+                        the list.</p>
+                    <form id="studentForm">
+                        <input type="hidden" id="studentId">
+
+                        <div class="form-group">
+                            <label for="studentName">Student Name</label>
+                            <div class="input-icon">
+                                <i class='bx bx-user'></i>
+                                <input type="text" id="studentName" required placeholder="e.g., John Doe">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="totalFee">Total Fee Amount (UGX)</label>
+                                <div class="input-icon">
+                                    <i class='bx bx-wallet'></i>
+                                    <input type="number" id="totalFee" required min="0" step="1" placeholder="0">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feePaid">Amount Paid (UGX)</label>
+                                <div class="input-icon">
+                                    <i class='bx bx-money'></i>
+                                    <input type="number" id="feePaid" required min="0" step="1" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class='bx bx-save'></i> Save Record
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display: none;">
+                                <i class='bx bx-x'></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- All Students Section -->
+            <div id="all-students-section" class="content-section">
+                <h1 class="page-title">All Student Records</h1>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Student Directory</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="styled-table" id="allStudentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Total Fee</th>
+                                    <th>Paid Amount</th>
+                                    <th>Balance Owed</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                        <div id="noDataAll" class="no-data" style="display: none;">
+                            <i class='bx bx-folder-open'></i>
+                            <p>No student records found.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unpaid Students Section -->
+            <div id="unpaid-students-section" class="content-section">
+                <h1 class="page-title">Unpaid Students</h1>
+                <div class="card border-top-danger">
+                    <div class="card-header">
+                        <h2>Pending Collections</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="styled-table" id="unpaidStudentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Total Fee</th>
+                                    <th>Paid Amount</th>
+                                    <th>Balance Owed</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                        <div id="noDataUnpaid" class="no-data" style="display: none;">
+                            <i class='bx bx-check-shield'></i>
+                            <p>All students have fully paid their fees.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
